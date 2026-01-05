@@ -1,0 +1,70 @@
+
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <title data-testid="page-title">Products • Test Site</title>
+  <link rel="stylesheet" href="assets/css/styles.css">
+</head>
+<body>
+  <!-- Navbar (same as home) -->
+  <nav class="navbar">
+    <a href="index.html">Home</a>
+    <a href="products.html">Products</a>
+    <a href="login.html">Login</a>
+    <a href="dashboard.html">Dashboard</a>
+    <a href="contact.html">Contact</a>
+    <div class="navbar-right">
+      <span>Cart: <span id="cart-badge" class="badge" data-testid="cart-badge">0</span></span>
+      <span id="nav-user" data-testid="nav-user"></span>
+    </div>
+  </nav>
+
+  <div class="container">
+    <div class="card">
+      <h1>Products</h1>
+      <div class="form-group">
+        <label for="product-search">Search</label>
+        <input id="product-search" placeholder="Type to filter..." data-testid="product-search" />
+      </div>
+      <div style="display:flex; gap:8px; margin-bottom:10px;">
+        <button id="sort-name" class="secondary" data-testid="sort-name">Sort by Name</button>
+        <button id="sort-price" class="secondary" data-testid="sort-price">Sort by Price</button>
+      </div>
+
+      <table class="table" id="products-table" data-testid="products-table">
+        <thead>
+          <tr>
+            <th><button class="secondary">Name</button></th>
+            <th><button class="secondary">Category</button></th>
+            <th><button class="secondary">Price</button></th>
+            <th>Action</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr data-testid="product-row">
+            <td data-testid="product-name">Alpha Keyboard</td>
+            <td data-testid="product-cat">Accessories</td>
+            <td data-testid="product-price">₹ 2,499</td>
+            <td><button class="primary add-to-cart" data-testid="add-cart-alpha">Add to Cart</button></td>
+          </tr>
+          <tr data-testid="product-row">
+            <td data-testid="product-name">Beta Mouse</td>
+            <td data-testid="product-cat">Accessories</td>
+            <td data-testid="product-price">₹ 999</td>
+            <td><button class="primary add-to-cart" data-testid="add-cart-beta">Add to Cart</button></td>
+          </tr>
+          <tr data-testid="product-row">
+            <td data-testid="product-name">Gamma Monitor</td>
+            <td data-testid="product-cat">Display</td>
+            <td data-testid="product-price">₹ 12,999</td>
+            <td><button class="primary add-to-cart" data-testid="add-cart-gamma">Add to Cart</button></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <script src="assets/js/app.js"></script>
+</body>
+</html>

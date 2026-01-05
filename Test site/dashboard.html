@@ -1,0 +1,34 @@
+
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <title data-testid="page-title">Dashboard • Test Site</title>
+  <link rel="stylesheet" href="assets/css/styles.css">
+</head>
+<body>
+  <!-- Navbar -->
+  <nav class="navbar">
+    <a href="index.html">Home</a>
+    <a href="products.html">Products</a>
+    <a href="login.html">Login</a>
+    <a href="dashboard.html">Dashboard</a>
+    <a href="contact.html">Contact</a>
+    <div class="navbar-right">
+      <span>Cart: <span id="cart-badge" class="badge" data-testid="cart-badge">0</span></span>
+      <span id="nav-user" data-testid="nav-user"></span>
+    </div>
+  </nav>
+
+  <div class="container">
+    <div class="card" id="dashboard" data-testid="dashboard">
+      <h1>Dashboard</h1>
+      <p>Welcome, <strong id="user-email" data-testid="user-email"></strong></p>
+      <p>Your cart has <strong id="cart-count" data-testid="cart-count">0</strong> items.</p>
+      <button id="logout-btn" class="secondary" data-testid="logout-btn">Logout</button>
+    </div>
+  </div>
+
+  <script src="assets/js/app.js"></script>
+</body>
+</html>

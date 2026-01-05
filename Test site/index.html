@@ -1,0 +1,55 @@
+
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <title data-testid="page-title">Home • Test Site</title>
+  <link rel="stylesheet" href="assets/css/styles.css">
+</head>
+<body>
+  <!-- Navbar -->
+  <nav class="navbar">
+    <a href="index.html">Home</a>
+    <a href="products.html">Products</a>
+    <a href="login.html">Login</a>
+    <a href="dashboard.html">Dashboard</a>
+    <a href="contact.html">Contact</a>
+    <div class="navbar-right">
+      <span>Cart: <span id="cart-badge" class="badge" data-testid="cart-badge">0</span></span>
+      <span id="nav-user" data-testid="nav-user"></span>
+    </div>
+  </nav>
+
+  <div class="container">
+    <div class="card">
+      <h1 data-testid="hero-title">Welcome to the Test Site</h1>
+      <p>This site is intentionally simple and consistent for Selenium automation.</p>
+      <button id="open-modal" class="primary" data-testid="open-modal-btn">Open Newsletter Modal</button>
+    </div>
+
+    <div class="card">
+      <h2>Quick Links</h2>
+      <ul>
+        <li><a href="products.html">Browse Products</a></li>
+        <li><a href="login.html">Login</a></li>
+        <li><a href="contact.html">Contact Us</a></li>
+      </ul>
+    </div>
+  </div>
+
+  <!-- Modal -->
+  <div id="modal-backdrop" class="modal-backdrop" data-testid="modal-backdrop">
+    <div class="modal">
+      <h3 data-testid="modal-title">Subscribe to our Newsletter</h3>
+      <p>Get updates and offers directly to your inbox.</p>
+      <div class="form-group">
+        <label for="newsletter-email">Email</label>
+        <input id="newsletter-email" type="email" placeholder="you@example.com" data-testid="newsletter-email" />
+      </div>
+      <button class="primary" id="close-modal" data-testid="modal-close">Close</button>
+    </div>
+  </div>
+
+  <script src="assets/js/app.js"></script>
+</body>
+</html>

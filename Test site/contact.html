@@ -1,0 +1,49 @@
+
+<!doctype html>
+
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <title data-testid="page-title">Contact • Test Site</title>
+  <link rel="stylesheet" href="assets/css/styles.css">
+</head>
+<body>
+  <!-- Navbar -->
+  <nav class="navbar">
+    <a href="index.html">Home</a>
+    <a href="products.html">Products</a>
+    <a href="login.html">Login</a>
+    <a href="dashboard.html">Dashboard</a>
+    <a href="contact.html">Contact</a>
+    <div class="navbar-right">
+      <span>Cart: <span id="cart-badge" class="badge" data-testid="cart-badge">0</span></span>
+      <span id="nav-user" data-testid="nav-user"></span>
+    </div>
+  </nav>
+
+  <div class="container">
+    <div class="card">
+      <h1>Contact Us</h1>
+      <form id="contact-form" data-testid="contact-form">
+        <div class="form-group">
+          <label for="contact-name">Name</label>
+          <input id="contact-name" data-testid="contact-name" />
+        </div>
+        <div class="form-group">
+          <label for="contact-email">Email</label>
+          <input id="contact-email" type="email" data-testid="contact-email" />
+        </div>
+        <div class="form-group">
+          <label for="contact-message">Message</label>
+          <textarea id="contact-message" rows="4" data-testid="contact-message"></textarea>
+        </div>
+        <div class="error" id="contact-error" data-testid="contact-error"></div>
+        <div class="success" id="contact-success" data-testid="contact-success"></div>
+        <button type="submit" class="primary" data-testid="contact-submit">Send</button>
+      </form>
+    </div>
+  </div>
+
+  <script src="assets/js/app.js"></script>
+</body>
+</html>

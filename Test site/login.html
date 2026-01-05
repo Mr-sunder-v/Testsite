@@ -1,0 +1,43 @@
+
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <title data-testid="page-title">Login • Test Site</title>
+  <link rel="stylesheet" href="assets/css/styles.css">
+</head>
+<body>
+  <!-- Navbar -->
+  <nav class="navbar">
+    <a href="index.html">Home</a>
+    <a href="products.html">Products</a>
+    <a href="login.html">Login</a>
+    <a href="dashboard.html">Dashboard</a>
+    <a href="contact.html">Contact</a>
+    <div class="navbar-right">
+      <span>Cart: <span id="cart-badge" class="badge" data-testid="cart-badge">0</span></span>
+      <span id="nav-user" data-testid="nav-user"></span>
+    </div>
+  </nav>
+
+  <div class="container">
+    <div class="card">
+      <h1>Login</h1>
+      <form id="login-form" data-testid="login-form">
+        <div class="form-group">
+          <label for="login-email">Email</label>
+          <input id="login-email" type="email" placeholder="you@example.com" data-testid="login-email" />
+        </div>
+        <div class="form-group">
+          <label for="login-password">Password</label>
+          <input id="login-password" type="password" placeholder="••••••" data-testid="login-password" />
+        </div>
+        <div class="error" id="login-error" data-testid="login-error"></div>
+        <button type="submit" class="primary" data-testid="login-submit">Login</button>
+      </form>
+    </div>
+  </div>
+
+  <script src="assets/js/app.js"></script>
+</body>
+</html>
