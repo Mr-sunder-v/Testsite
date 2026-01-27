@@ -1,0 +1,104 @@
+name: E2E - Selenium on Website
+
+on:
+  push:
+    branches: [ "main" ]      # runs when you push to main (typical deploy branch)
+  workflow_dispatch:           # manual trigger button
+  schedule:
+    # Every Monday 09:00 IST == 03:30 UTC
+    - cron: "30 3 * * 1"
+
+jobs:
+  run-e2e-tests:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+
+    env:
+      SITE_URL: ${{ secrets.SITE_URL }}
+
+    steps:
+      - name: Checkout website repo (this repo)
+        uses: actions/checkout@v4
+
+      # OPTIONAL: If your website build artifacts are needed for tests, build them here.
+
+      # --- Checkout your Selenium tests repo ---
+      - name: Checkout tests repo
+        uses: actions/checkout@v4
+        with:
+          repository: Mr-sunder-v/Selenium_Java_CI           # <-- change if different
+          path: tests                                        # checks out into ./tests
+          token: ${{ secrets.TESTS_REPO_TOKEN }}             # needed if tests repo is private
+
+      # --- Set up Java for Maven ---
+      - name: Set up Temurin Java 17
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+          cache: maven
+
+      # --- Install Google Chrome ---
+      - name: Install Google Chrome
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y wget gnupg
+          wget -qO- https://dl.google.com/linux/linux_signing_key.pub | sudo gpg --dearmor -o /usr/share/keyrings/google.gpg
+          echo "deb [arch=amd64 signed-by=/usr/share/keyrings/google.gpg] https://dl.google.com/linux/chrome/deb/ stable main" | sudo tee /etc/apt/sources.list.d/google-chrome.list
+          sudo apt-get update
+          sudo apt-get install -y google-chrome-stable
+          google-chrome --version
+
+      # --- Run your Maven tests from the tests repo folder ---
+      - name: Run Selenium tests (headless)
+        working-directory: tests
+        run: |
+          echo "Running tests against: $SITE_URL"
+          mvn -B -q test
+
+      # --- Upload JUnit XML reports (Surefire) to artifacts ---
+      - name: Upload surefire reports
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: surefire-reports
+          path: tests/target/surefire-reports
+
+      # --- (Optional) Upload screenshots if you save them on failure ---
+      - name: Upload screenshots (if any)
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: screenshots
+          path: tests/target/screenshots
+          if-no-files-found: ignore
+
+      # --- Email the result summary ---
+      - name: Send email with results
+        if: always()
+        uses: dawidd6/action-send-mail@v3
+        with:
+          server_address: ${{ secrets.SMTP_HOST }}
+          server_port: ${{ secrets.SMTP_PORT }}
+          username: ${{ secrets.SMTP_USERNAME }}
+          password: ${{ secrets.SMTP_PASSWORD }}
+          subject: "E2E Result: ${{ github.repository }} @ ${{ github.ref_name }} — ${{ job.status }}"
+          from: ${{ secrets.MAIL_FROM }}
+          to: ${{ secrets.MAIL_TO }}
+          # Simple body; you can enrich with parsed JUnit later:
+          content_type: text/html
+          body: |
+            <h3>E2E Test Run: ${{ github.workflow }}</h3>
+            <ul>
+              <li><b>Status:</b> ${{ job.status }}</li>
+              <li><b>Branch:</b> ${{ github.ref_name }}</li>
+              <li><b>Commit:</b> ${{ github.sha }}</li>
+              <li><b>Triggered by:</b> ${{ github.actor }}</li>
+              <li><b>Site URL:</b> ${{ env.SITE_URL }}</li>
+            </ul>
+            <p>Download the attached artifacts for full JUnit XML reports and screenshots.</p>
+          # Attach the artifacts as zipped files (optional):
+          attachments: |
+            ${{ github.workspace }}/tests/target/surefire-reports
+            ${{ github.workspace }}/tests/target/screenshots
