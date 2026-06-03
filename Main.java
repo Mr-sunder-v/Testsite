@@ -4,7 +4,7 @@ public class Main {
         System.out.println("Hello, World!");
         
         // This prints text and keeps the cursor on the same line
-        System.out.print("Welcome to ");
+        System.out.print("Welcome Mr.sunder to");
         System.out.print("Java Programming.\n");
         
         // This prints formatted data (numbers)
