@@ -1,7 +1,7 @@
 public class Main {
     public static void main(String[] args) {
         // This prints a message and moves to a new line
-        System.out.println("Hello, World!");
+        System.out.println("Hello, World! ");
         
         // This prints text and keeps the cursor on the same line
         System.out.print("Welcome Mr.sunder to");
